@@ -74,7 +74,7 @@ Ready Yet also adds a "Ready Yet" entry to your account's Run registry key so it
 
 Network: apart from a feedback note you choose to send (below), the only network use is the update check. About once a day, if "Automatically update" is on, Ready Yet asks GitHub Releases whether a newer version exists and downloads it. No usage data, process lists or personal information is sent anywhere. There is no telemetry and no account.
 
-Feedback: the "What would make this better?" link in the window lets you send the developer a short note. Only the note, the app's name and version, and the platform are sent, to the developer's server at feedback.leatham.net, and only when you press Send. No name, email address or device identifier is sent, and the server does not keep IP addresses. Notes are used only to improve the app and are never shared or sold.
+Feedback: the "What would make this better?" link in the window lets you send the developer a short note. Only the note, the app's name and version, and the platform are sent, to the developer's server at feedback.highbough.org, and only when you press Send. No name, email address or device identifier is sent, and the server does not keep IP addresses. Notes are used only to improve the app and are never shared or sold.
 
 ## Screenshots
 
