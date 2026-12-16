@@ -21,3 +21,6 @@ pub const TASK_NAME: &str = r"\ReadyYet\Early start";
 pub const COLLECTOR_MUTEX: &str = r"Local\ReadyYetCollector";
 /// The tray icon's hidden window class.
 pub const TRAY_CLASS: PCWSTR = w!("ReadyYetTrayWindow");
+
+/// The update feed on R2 (dl.highbough.org); the release workflow copies each release here.
+pub const FEED_URL: &str = "https://dl.highbough.org/ready-yet/updates";
