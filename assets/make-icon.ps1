@@ -14,8 +14,8 @@ Add-Type -AssemblyName System.Drawing
 
 # The tile's gradient, top-left to bottom-right: the app's accent, lighter to
 # deeper. Keep them close in hue; the mark on top is white.
-$TileTop    = [System.Drawing.Color]::FromArgb(255, 26, 150, 138)
-$TileBottom = [System.Drawing.Color]::FromArgb(255, 11, 93, 86)
+$TileTop    = [System.Drawing.Color]::FromArgb(255, 242, 177, 59)
+$TileBottom = [System.Drawing.Color]::FromArgb(255, 242, 177, 59)
 
 function New-RoundRect([single]$x, [single]$y, [single]$w, [single]$h, [single]$r) {
     $p = [System.Drawing.Drawing2D.GraphicsPath]::new()
@@ -33,22 +33,27 @@ function New-RoundRect([single]$x, [single]$y, [single]$w, [single]$h, [single]$
 # no thin lines, no more than three elements.
 #   $g      the Graphics to draw on (anti-aliased)
 #   $left, $top, $size   the square the mark must stay inside
-# Ready Yet's mark: a power symbol, the PC switching on. Two shapes: an open
-# ring with round ends and a bar through the gap.
+# Ready Yet's mark: a toaster with a slice popping up: "it's ready". Flat
+# amber tile, no gradient, no white glyph (owner veto P-020); nothing like its
+# twin's dark tile of bars.
 function Draw-Mark($g, [single]$left, [single]$top, [single]$size) {
-    $white = [System.Drawing.Color]::White
-    $w = [single]($size * 0.15)
-    $pen = [System.Drawing.Pen]::new($white, $w)
-    $pen.StartCap = 'Round'
-    $pen.EndCap = 'Round'
-    $inset = $size * 0.13
-    $ringTop = $top + $inset + $size * 0.05
-    $d = $size - 2 * $inset
-    # Gap of 70 degrees centred on the top (270 degrees in GDI+ terms).
-    $g.DrawArc($pen, $left + $inset, $ringTop, $d, $d, -55, 290)
-    $cx = $left + $size / 2
-    $g.DrawLine($pen, $cx, $top + $size * 0.06, $cx, $top + $size * 0.46)
-    $pen.Dispose()
+    function c($r, $gr, $b) { [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(255, $r, $gr, $b)) }
+    function box($brush, $x, $y, $w, $h, $r) {
+        $g.FillPath($brush, (New-RoundRect ([single]($left + $size * $x)) ([single]($top + $size * $y)) ([single]($size * $w)) ([single]($size * $h)) ([single]($size * $r))))
+    }
+    $ink = c 22 58 66
+    # The slice: a crust with a pale crumb, its foot hidden in the slot.
+    box (c 140 70 24) 0.12 -0.03 0.76 0.30 0.15
+    box (c 140 70 24) 0.20 0.12 0.60 0.46 0.05
+    box (c 255 232 178) 0.19 0.04 0.62 0.17 0.08
+    box (c 255 232 178) 0.27 0.14 0.46 0.40 0.03
+    # The toaster stays plain: a face would be noise at 16 px.
+    box $ink -0.02 0.42 1.04 0.56 0.17
+    box $ink 0.10 0.93 0.16 0.11 0.04
+    box $ink 0.74 0.93 0.16 0.11 0.04
+    # The lever, pushed up, and the dial.
+    box (c 255 232 178) 0.72 0.54 0.18 0.09 0.04
+    box (c 255 122 89) 0.13 0.72 0.13 0.13 0.065
 }
 
 # ------------------------------------------------------- Factory plumbing
