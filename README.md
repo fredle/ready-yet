@@ -76,9 +76,14 @@ option off:
 - No telemetry, no accounts, no analytics.
 - Process, service and startup information is read on your PC with Windows
   APIs and never leaves it.
-- The only network use is the update check: about once a day, if "Automatically
-  update" is on, Ready Yet asks GitHub Releases for a newer version and
-  downloads it.
+- Apart from a feedback note you choose to send, the only network use is the
+  update check: about once a day, if "Automatically update" is on, Ready Yet
+  asks the Highbough download server (`dl.highbough.org`) whether a newer
+  version exists and downloads it. (0.1.10 and earlier ask GitHub Releases.)
+- The "What would make this better?" link sends only your note, the app's name
+  and version and the platform to `feedback.highbough.org`, and only when you
+  press Send. No name, email address or device identifier is sent, and the
+  server does not keep IP addresses.
 
 ## Building
 
